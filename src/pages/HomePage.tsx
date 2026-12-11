@@ -189,15 +189,6 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-3.5 sm:px-6 pt-3 pb-28 md:pb-16 space-y-6 sm:space-y-7">
-      {/* Slim Promotional Announcement Strip */}
-      {storeSettings.promoAnnouncement && (
-        <div className="flex items-center justify-center sm:justify-start px-3.5 sm:px-4 py-2.5 rounded-2xl bg-[#E8F5EE] text-[#113628] text-xs">
-          <p className="font-semibold truncate min-w-0 text-center sm:text-left">
-            {storeSettings.promoAnnouncement}
-          </p>
-        </div>
-      )}
-
       {/* 1. Full-Right Product Visual Hero Banner Carousel (rounded-[28px], edge-to-edge unobstructed right image, transparent glassmorphic Product Name & Price in left column with smooth 60fps motion) */}
       {currentBanner && (
         <section

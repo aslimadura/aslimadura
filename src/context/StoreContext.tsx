@@ -333,9 +333,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
       !rawWa || rawWa === '6281234567890' || rawWa === '081234567890'
         ? ADMIN_WHATSAPP_NUMBER
         : normalizeWhatsAppNumber(loaded.whatsappNumber);
+    const normalizedPromo =
+      loaded.promoAnnouncement?.includes('Gratis Ongkir se-Jawa Timur')
+        ? ''
+        : (loaded.promoAnnouncement ?? '');
     return {
       ...INITIAL_STORE_SETTINGS,
       ...loaded,
+      promoAnnouncement: normalizedPromo,
       whatsappNumber: normalizedWhatsapp,
       address: normalizedAddress,
       affiliateCommissionPercent: loaded.affiliateCommissionPercent ?? 10,

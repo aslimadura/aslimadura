@@ -11,8 +11,7 @@ import type {
 export const INITIAL_STORE_SETTINGS: StoreSettings = {
   storeName: 'Asli Madura',
   whatsappNumber: '6281939293357',
-  promoAnnouncement:
-    'Gratis Ongkir se-Jawa Timur & Diskon 10% kode SEHAT10 · Pusat Jamu Keraton, Oleh-Oleh Khas & Souvenir Asli Madura!',
+  promoAnnouncement: '',
   adminPin: '1234',
   address: 'Kabupaten Pamekasan, Provinsi Jawa Timur.',
   qrisMerchantName: 'ASLI MADURA KERATON SUMENEP',
