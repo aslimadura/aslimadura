@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --app-dvh: 100dvh;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #F9FCFA;
+    color: #13221B;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100dvh;
+    min-height: var(--app-dvh, 100dvh);
+    overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html:fullscreen,
+  html:-webkit-full-screen {
+    width: 100%;
+    height: 100%;
+    background-color: #F9FCFA;
+    overflow-y: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: #F9FCFA;
+    color: #13221B;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100dvh;
+    min-height: var(--app-dvh, 100dvh);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100dvh;
+    min-height: var(--app-dvh, 100dvh);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Hide scrollbars globally across all scrollable containers while keeping smooth scrolling active */
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar,
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+/* Hide scrollbars on horizontal category pills while keeping smooth touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* GPU-accelerated 60fps micro-feedback & modern hero animations (transform & opacity only) */
+@keyframes cartPulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.015);
+  }
+}
+
+@keyframes heroSlideReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heroCardReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heroCardFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes scrollHintFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+@keyframes fullscreenExpand {
+  0% {
+    opacity: 0.92;
+    transform: scale(0.985) translate3d(0, 4px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fullscreenVeilSweep {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  35% {
+    opacity: 0.24;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+.animate-cart-bounce {
+  animation: cartPulse 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-hero-float {
+  animation: heroFloat 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hero-slide {
+  animation: heroSlideReveal 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-hero-card {
+  animation:
+    heroCardReveal 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    heroCardFloat 4.8s ease-in-out 500ms infinite;
+  will-change: transform, opacity;
+}
+
+.animate-scroll-hint {
+  animation: scrollHintFloat 2.1s ease-in-out infinite;
+  will-change: transform;
+}
+
+.app-fullscreen-motion {
+  animation: fullscreenExpand 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.fullscreen-veil-pulse {
+  animation: fullscreenVeilSweep 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-float,
+  .animate-hero-card,
+  .animate-scroll-hint,
+  .app-fullscreen-motion,
+  .fullscreen-veil-pulse {
+    animation: none;
+  }
+}

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="48" y1="24" x2="464" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A543D" />
+      <stop offset="52%" stop-color="#113628" />
+      <stop offset="100%" stop-color="#0B241A" />
+    </linearGradient>
+    <radialGradient id="softGlow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#5CC489" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#5CC489" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="168" y1="96" x2="344" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2D483" />
+      <stop offset="55%" stop-color="#D4A64A" />
+      <stop offset="100%" stop-color="#B5842A" />
+    </linearGradient>
+    <linearGradient id="basketBody" x1="256" y1="224" x2="256" y2="418" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E6F2EB" />
+    </linearGradient>
+  </defs>
+
+  <!-- Modern Forest Green Squircle Canvas -->
+  <rect width="512" height="512" rx="116" fill="url(#bgGrad)" />
+  <rect width="512" height="512" rx="116" fill="url(#softGlow)" />
+  <rect x="8" y="8" width="496" height="496" rx="108" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="2" />
+
+  <!-- Traditional Arched Rattan/Bamboo Handle -->
+  <path
+    d="M174 218V186C174 140.713 210.713 104 256 104C301.287 104 338 140.713 338 186V218"
+    stroke="url(#goldGrad)"
+    stroke-width="24"
+    stroke-linecap="round"
+  />
+
+  <!-- Traditional Woven Basket Tapered Body -->
+  <path
+    d="M124 248H388L361.5 374.5C356.2 399.8 333.9 418 308 418H204C178.1 418 155.8 399.8 150.5 374.5L124 248Z"
+    fill="url(#basketBody)"
+  />
+
+  <!-- Woven Lattice Pattern: Upper Row -->
+  <rect x="172" y="274" width="38" height="40" rx="12" fill="#113628" />
+  <rect x="237" y="274" width="38" height="40" rx="12" fill="#113628" />
+  <rect x="302" y="274" width="38" height="40" rx="12" fill="#113628" />
+
+  <!-- Woven Braided Gold Hoop -->
+  <path
+    d="M142 332H370"
+    stroke="url(#goldGrad)"
+    stroke-width="11"
+    stroke-linecap="round"
+  />
+
+  <!-- Woven Lattice Pattern: Lower Offset Row -->
+  <rect x="196" y="352" width="44" height="36" rx="12" fill="#113628" />
+  <rect x="272" y="352" width="44" height="36" rx="12" fill="#113628" />
+
+  <!-- Rolled Traditional Basket Rim -->
+  <rect x="102" y="210" width="308" height="42" rx="21" fill="#FFFFFF" />
+  <rect x="122" y="226" width="268" height="10" rx="5" fill="#D4A64A" fill-opacity="0.34" />
+
+  <!-- Handle Binding Clasps at Rim -->
+  <rect x="158" y="206" width="32" height="50" rx="12" fill="url(#goldGrad)" />
+  <rect x="322" y="206" width="32" height="50" rx="12" fill="url(#goldGrad)" />
+</svg>

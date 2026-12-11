@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "AffiliateProfile": {
+      "title": "AffiliateProfile",
+      "description": "Automatic affiliate profile created for a Google-authenticated user in Asli Madura.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the affiliate owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public display name from Google account."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email address of the Google account."
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Avatar URL from Google account."
+        },
+        "affiliateCode": {
+          "type": "string",
+          "description": "Unique referral code (e.g., MADURA-8F2A)."
+        },
+        "commissionRatePercent": {
+          "type": "number",
+          "description": "Commission rate percentage for referred sales (default 10)."
+        },
+        "totalClicks": {
+          "type": "number",
+          "description": "Total referral link clicks tracked."
+        },
+        "totalConversions": {
+          "type": "number",
+          "description": "Total completed referred orders."
+        },
+        "pendingCommission": {
+          "type": "number",
+          "description": "Unpaid earned commission in IDR."
+        },
+        "paidCommission": {
+          "type": "number",
+          "description": "Total commission already disbursed in IDR."
+        },
+        "bankName": {
+          "type": "string",
+          "description": "Payout bank or e-wallet name (BCA, Mandiri, BRI, DANA, OVO, GoPay)."
+        },
+        "bankAccountNumber": {
+          "type": "string",
+          "description": "Payout account or phone number."
+        },
+        "bankAccountName": {
+          "type": "string",
+          "description": "Account holder name for commission payout."
+        },
+        "payoutRequested": {
+          "type": "boolean",
+          "description": "Whether the affiliate has requested a commission withdrawal."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of affiliate profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "photoURL",
+        "affiliateCode",
+        "commissionRatePercent",
+        "totalClicks",
+        "totalConversions",
+        "pendingCommission",
+        "paidCommission",
+        "bankName",
+        "bankAccountNumber",
+        "bankAccountName",
+        "payoutRequested",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Admin authorization marker document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Admin UID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Admin email."
+        }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/affiliates/{userId}": {
+      "schema": {
+        "$ref": "#/entities/AffiliateProfile"
+      },
+      "description": "Stores affiliate profile, referral code, payout bank info, and commission balances for each Google user."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Stores admin role markers."
+    }
+  }
+}

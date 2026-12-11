@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+# AI & Generative Search Engines (GEO Ready)
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://ais-pre-qhya2p52x3gplv7w7q67ns-100038348577.asia-southeast1.run.app/sitemap.xml

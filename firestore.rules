@@ -1,0 +1,159 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1: Global Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Pillar 2: Core Primitives & Helper Functions
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && isVerified() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'aslimadura.com@gmail.com'
+      );
+    }
+
+    // Pillar 5: Strict Schema & Bounded Input Validation for AffiliateProfile
+    function hasAffiliateKeys(data) {
+      return data.keys().hasAll([
+        'uid',
+        'displayName',
+        'email',
+        'photoURL',
+        'affiliateCode',
+        'commissionRatePercent',
+        'totalClicks',
+        'totalConversions',
+        'pendingCommission',
+        'paidCommission',
+        'bankName',
+        'bankAccountNumber',
+        'bankAccountName',
+        'payoutRequested',
+        'createdAt',
+        'updatedAt'
+      ]) && data.keys().hasOnly([
+        'uid',
+        'displayName',
+        'email',
+        'photoURL',
+        'affiliateCode',
+        'commissionRatePercent',
+        'totalClicks',
+        'totalConversions',
+        'pendingCommission',
+        'paidCommission',
+        'bankName',
+        'bankAccountNumber',
+        'bankAccountName',
+        'payoutRequested',
+        'createdAt',
+        'updatedAt'
+      ]);
+    }
+
+    function isValidAffiliateFields(data) {
+      return hasAffiliateKeys(data)
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 150
+        && data.photoURL is string && data.photoURL.size() <= 500
+        && data.affiliateCode is string && data.affiliateCode.size() >= 4 && data.affiliateCode.size() <= 32 && data.affiliateCode.matches('^[A-Z0-9\\-]+$')
+        && data.commissionRatePercent is int && data.commissionRatePercent >= 1 && data.commissionRatePercent <= 50
+        && data.totalClicks is int && data.totalClicks >= 0 && data.totalClicks <= 10000000
+        && data.totalConversions is int && data.totalConversions >= 0 && data.totalConversions <= 1000000
+        && data.pendingCommission is int && data.pendingCommission >= 0 && data.pendingCommission <= 1000000000
+        && data.paidCommission is int && data.paidCommission >= 0 && data.paidCommission <= 1000000000
+        && data.bankName is string && data.bankName.size() <= 60
+        && data.bankAccountNumber is string && data.bankAccountNumber.size() <= 50
+        && data.bankAccountName is string && data.bankAccountName.size() <= 100
+        && data.payoutRequested is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAffiliateCreate(data) {
+      return isValidAffiliateFields(data)
+        && data.uid == request.auth.uid
+        && data.email == request.auth.token.email
+        && data.commissionRatePercent == 10
+        && data.totalClicks == 0
+        && data.totalConversions == 0
+        && data.pendingCommission == 0
+        && data.paidCommission == 0
+        && data.payoutRequested == false
+        && data.createdAt == request.time
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAffiliateUpdate(data) {
+      return isValidAffiliateFields(data)
+        && data.uid == existing().uid
+        && data.email == existing().email
+        && data.affiliateCode == existing().affiliateCode
+        && data.createdAt == existing().createdAt
+        && data.updatedAt == request.time;
+    }
+
+    // Admins Collection
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // Affiliates Collection (Contains PII: email, bankAccountNumber -> restricted to Owner or Admin)
+    match /affiliates/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() && isVerified() && isValidId(userId) && isOwner(userId) && isValidAffiliateCreate(incoming());
+      allow update: if isSignedIn() && isVerified() && isValidId(userId) && isValidAffiliateUpdate(incoming()) && (
+        (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'photoURL',
+          'bankName',
+          'bankAccountNumber',
+          'bankAccountName',
+          'payoutRequested',
+          'updatedAt'
+        ])) ||
+        (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+          'commissionRatePercent',
+          'totalClicks',
+          'totalConversions',
+          'pendingCommission',
+          'paidCommission',
+          'payoutRequested',
+          'updatedAt'
+        ]))
+      );
+      allow delete: if false;
+    }
+  }
+}

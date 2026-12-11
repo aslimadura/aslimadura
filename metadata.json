@@ -1,0 +1,6 @@
+{
+  "name": "Jamu Asli Madura – Toko Herbal Tradisional & Konsultasi AI",
+  "description": "Toko online PWA resmi Jamu Asli Madura. Racikan herbal warisan keraton Madura untuk stamina, kewanitaan, pegal linu, dan imunitas dengan visualisasi 3D & asisten AI.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
