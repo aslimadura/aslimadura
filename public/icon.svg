@@ -1,66 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="bgGrad" x1="48" y1="24" x2="464" y2="488" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1A543D" />
-      <stop offset="52%" stop-color="#113628" />
-      <stop offset="100%" stop-color="#0B241A" />
+    <linearGradient id="bagGrad" x1="120" y1="152" x2="392" y2="468" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#229665" />
+      <stop offset="55%" stop-color="#176B49" />
+      <stop offset="100%" stop-color="#113628" />
     </linearGradient>
-    <radialGradient id="softGlow" cx="50%" cy="46%" r="48%">
-      <stop offset="0%" stop-color="#5CC489" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#5CC489" stop-opacity="0" />
-    </radialGradient>
-    <linearGradient id="goldGrad" x1="168" y1="96" x2="344" y2="232" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F2D483" />
-      <stop offset="55%" stop-color="#D4A64A" />
-      <stop offset="100%" stop-color="#B5842A" />
+    <linearGradient id="handleGrad" x1="176" y1="64" x2="336" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#28A772" />
+      <stop offset="100%" stop-color="#155D40" />
     </linearGradient>
-    <linearGradient id="basketBody" x1="256" y1="224" x2="256" y2="418" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="100%" stop-color="#E6F2EB" />
-    </linearGradient>
+    <mask id="bagCutout">
+      <rect width="512" height="512" fill="#FFFFFF" />
+      <circle cx="188" cy="236" r="15" fill="#000000" />
+      <circle cx="324" cy="236" r="15" fill="#000000" />
+      <path
+        d="M188 236C188 273.555 218.445 304 256 304C293.555 304 324 273.555 324 236"
+        stroke="#000000"
+        stroke-width="20"
+        stroke-linecap="round"
+        fill="none"
+      />
+    </mask>
   </defs>
 
-  <!-- Modern Forest Green Squircle Canvas -->
-  <rect width="512" height="512" rx="116" fill="url(#bgGrad)" />
-  <rect width="512" height="512" rx="116" fill="url(#softGlow)" />
-  <rect x="8" y="8" width="496" height="496" rx="108" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="2" />
-
-  <!-- Traditional Arched Rattan/Bamboo Handle -->
+  <!-- Modern Clean Top Handle -->
   <path
-    d="M174 218V186C174 140.713 210.713 104 256 104C301.287 104 338 140.713 338 186V218"
-    stroke="url(#goldGrad)"
-    stroke-width="24"
+    d="M178 188V148C178 104.922 212.922 70 256 70C299.078 70 334 104.922 334 148V188"
+    stroke="url(#handleGrad)"
+    stroke-width="34"
     stroke-linecap="round"
   />
 
-  <!-- Traditional Woven Basket Tapered Body -->
+  <!-- Clean Contemporary Shopping Bag Body -->
   <path
-    d="M124 248H388L361.5 374.5C356.2 399.8 333.9 418 308 418H204C178.1 418 155.8 399.8 150.5 374.5L124 248Z"
-    fill="url(#basketBody)"
+    d="M112 178H400C421.5 178 437.8 196.4 434.8 217.7L413.2 404.5C409.5 436.2 382.7 460 350.8 460H161.2C129.3 460 102.5 436.2 98.8 404.5L77.2 217.7C74.2 196.4 90.5 178 112 178Z"
+    fill="url(#bagGrad)"
+    mask="url(#bagCutout)"
   />
-
-  <!-- Woven Lattice Pattern: Upper Row -->
-  <rect x="172" y="274" width="38" height="40" rx="12" fill="#113628" />
-  <rect x="237" y="274" width="38" height="40" rx="12" fill="#113628" />
-  <rect x="302" y="274" width="38" height="40" rx="12" fill="#113628" />
-
-  <!-- Woven Braided Gold Hoop -->
-  <path
-    d="M142 332H370"
-    stroke="url(#goldGrad)"
-    stroke-width="11"
-    stroke-linecap="round"
-  />
-
-  <!-- Woven Lattice Pattern: Lower Offset Row -->
-  <rect x="196" y="352" width="44" height="36" rx="12" fill="#113628" />
-  <rect x="272" y="352" width="44" height="36" rx="12" fill="#113628" />
-
-  <!-- Rolled Traditional Basket Rim -->
-  <rect x="102" y="210" width="308" height="42" rx="21" fill="#FFFFFF" />
-  <rect x="122" y="226" width="268" height="10" rx="5" fill="#D4A64A" fill-opacity="0.34" />
-
-  <!-- Handle Binding Clasps at Rim -->
-  <rect x="158" y="206" width="32" height="50" rx="12" fill="url(#goldGrad)" />
-  <rect x="322" y="206" width="32" height="50" rx="12" fill="url(#goldGrad)" />
 </svg>

@@ -455,3 +455,32 @@ test('empty shipping destination safely returns default suggestions and positive
   assert.ok(Number.isFinite(cost) && cost > 0);
 });
 
+test('every product in INITIAL_PRODUCTS has 55-86 unique organic reviews and thousands of high ratings', async () => {
+  const { INITIAL_PRODUCTS } = await import('../data/seedData');
+
+  assert.ok(INITIAL_PRODUCTS.length >= 22);
+  for (const product of INITIAL_PRODUCTS) {
+    assert.ok(
+      product.reviews.length >= 55 && product.reviews.length <= 86,
+      `${product.id} expected 55-86 reviews, got ${product.reviews.length}`
+    );
+    assert.ok(
+      product.reviewCount >= 1000,
+      `${product.id} expected thousands of ratings (>= 1000), got ${product.reviewCount}`
+    );
+    assert.ok(
+      product.rating >= 4.9,
+      `${product.id} expected rating >= 4.9, got ${product.rating}`
+    );
+    const uniqueComments = new Set(
+      product.reviews.map((r) => r.comment.trim())
+    );
+    assert.equal(
+      uniqueComments.size,
+      product.reviews.length,
+      `${product.id} has duplicate review comments`
+    );
+  }
+});
+
+

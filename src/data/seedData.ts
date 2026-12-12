@@ -7,6 +7,7 @@ import type {
   Product,
   StoreSettings,
 } from '../types';
+import { enrichSeedProductsWithReviews } from './productReviews';
 
 export const INITIAL_STORE_SETTINGS: StoreSettings = {
   storeName: 'Asli Madura',
@@ -107,7 +108,7 @@ export const INITIAL_COUPONS: Coupon[] = [
   },
 ];
 
-export const INITIAL_PRODUCTS: Product[] = [
+const RAW_INITIAL_PRODUCTS: Product[] = [
   {
     id: 'jamu-empot-super',
     slug: 'empot-empot-super-madura',
@@ -3063,6 +3064,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     },
   },
 ];
+
+export const INITIAL_PRODUCTS: Product[] =
+  enrichSeedProductsWithReviews(RAW_INITIAL_PRODUCTS);
 
 export const INITIAL_ARTICLES: HerbalArticle[] = [
   {

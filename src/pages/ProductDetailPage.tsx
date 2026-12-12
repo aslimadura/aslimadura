@@ -62,8 +62,10 @@ export const ProductDetailPage: React.FC = () => {
     () => product.sizes[0]?.label ?? 'Isi 30'
   );
   const [activeTab, setActiveTab] = useState<DetailTab>('khasiat');
+  const [reviewStarFilter, setReviewStarFilter] = useState<'all' | 5 | 4>('all');
+  const [visibleReviewCount, setVisibleReviewCount] = useState<number>(12);
 
-  // Keep variant & size in sync when switching products or after admin edits
+  // Keep variant, size & review pagination in sync when switching products or after admin edits
   useEffect(() => {
     if (!product.variants.some((v) => v.name === selectedVariant)) {
       setSelectedVariant(product.variants[0]?.name ?? 'Kapsul');
@@ -72,6 +74,44 @@ export const ProductDetailPage: React.FC = () => {
       setSelectedSize(product.sizes[0]?.label ?? 'Isi 30');
     }
   }, [product, selectedVariant, selectedSize]);
+
+  useEffect(() => {
+    setReviewStarFilter('all');
+    setVisibleReviewCount(12);
+  }, [product.id]);
+
+  const fiveStarWrittenCount = useMemo(
+    () => product.reviews.filter((r) => r.rating >= 5).length,
+    [product.reviews]
+  );
+
+  const fourStarWrittenCount = useMemo(
+    () => product.reviews.filter((r) => r.rating === 4).length,
+    [product.reviews]
+  );
+
+  const filteredReviews = useMemo(() => {
+    if (reviewStarFilter === 5) {
+      return product.reviews.filter((r) => r.rating >= 5);
+    }
+    if (reviewStarFilter === 4) {
+      return product.reviews.filter((r) => r.rating === 4);
+    }
+    return product.reviews;
+  }, [product.reviews, reviewStarFilter]);
+
+  const visibleReviews = useMemo(
+    () => filteredReviews.slice(0, visibleReviewCount),
+    [filteredReviews, visibleReviewCount]
+  );
+
+  const estimatedFiveStarTotal = useMemo(() => {
+    const ratio =
+      product.reviews.length > 0
+        ? fiveStarWrittenCount / product.reviews.length
+        : 0.96;
+    return Math.round(product.reviewCount * Math.max(0.92, ratio));
+  }, [product.reviewCount, product.reviews.length, fiveStarWrittenCount]);
 
   const currentVariantObj =
     product.variants.find((v) => v.name === selectedVariant) ??
@@ -432,7 +472,12 @@ export const ProductDetailPage: React.FC = () => {
               <h2 className="text-sm sm:text-base font-extrabold text-[#13221B]">
                 Deskripsi Racikan
               </h2>
-              <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setActiveTab('ulasan')}
+                className="flex items-center gap-1.5 cursor-pointer hover:opacity-85 transition-opacity"
+                aria-label={`Lihat ${product.reviews.length} ulasan dan ${product.reviewCount.toLocaleString('id-ID')} penilaian`}
+              >
                 <div
                   className="flex items-center gap-0.5 text-[#2E8B57]"
                   aria-label={`Rating ${product.rating} dari 5 bintang`}
@@ -444,10 +489,13 @@ export const ProductDetailPage: React.FC = () => {
                     />
                   ))}
                 </div>
-                <span className="text-xs font-semibold text-[#64748B] tabular-nums">
-                  ({product.reviewCount})
+                <span className="text-xs font-extrabold text-[#113628] tabular-nums">
+                  {product.rating.toFixed(1)}
                 </span>
-              </div>
+                <span className="text-xs font-semibold text-[#64748B] tabular-nums">
+                  ({product.reviewCount.toLocaleString('id-ID')})
+                </span>
+              </button>
             </div>
 
             <p className="mt-2 text-xs sm:text-sm text-[#64748B] leading-relaxed">
@@ -866,31 +914,123 @@ export const ProductDetailPage: React.FC = () => {
                 )}
 
                 {activeTab === 'ulasan' && (
-                  <div className="space-y-3">
-                    {product.reviews.map((rev) => (
-                      <div
-                        key={rev.id}
-                        className="p-3.5 rounded-2xl bg-white border border-slate-200/70 space-y-1.5"
-                      >
-                        <div className="flex items-center justify-between">
-                          <div className="text-xs">
-                            <span className="font-bold text-[#13221B]">
-                              {rev.author}
-                            </span>
-                            <span className="text-[#64748B]">
-                              {' '}
-                              · {rev.city} · {rev.date}
+                  <div className="space-y-3.5">
+                    {/* Ringkasan Rating Ribuan Bintang 5 & Filter */}
+                    <div className="p-4 rounded-2xl bg-white border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex items-center gap-3.5">
+                        <div className="text-center pr-3.5 border-r border-slate-200/80">
+                          <p className="text-2xl sm:text-3xl font-extrabold text-[#113628] leading-none tabular-nums">
+                            {product.rating.toFixed(1)}
+                          </p>
+                          <div className="flex items-center justify-center gap-0.5 mt-1 text-[#2E8B57]">
+                            {[1, 2, 3, 4, 5].map((s) => (
+                              <Star
+                                key={s}
+                                className="w-3 h-3 fill-[#2E8B57] text-[#2E8B57]"
+                              />
+                            ))}
+                          </div>
+                        </div>
+                        <div className="space-y-0.5">
+                          <p className="text-xs sm:text-sm font-extrabold text-[#13221B] tabular-nums">
+                            {estimatedFiveStarTotal.toLocaleString('id-ID')}+ Penilaian Bintang 5
+                          </p>
+                          <p className="text-[11px] text-[#64748B] tabular-nums">
+                            Total {product.reviewCount.toLocaleString('id-ID')} penilaian · {product.reviews.length} ulasan pembeli terverifikasi
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {(
+                          [
+                            {
+                              id: 'all',
+                              label: `Semua (${product.reviews.length})`,
+                            },
+                            {
+                              id: 5,
+                              label: `★ 5 (${fiveStarWrittenCount})`,
+                            },
+                            {
+                              id: 4,
+                              label: `★ 4 (${fourStarWrittenCount})`,
+                            },
+                          ] as const
+                        ).map((opt) => (
+                          <button
+                            key={String(opt.id)}
+                            type="button"
+                            onClick={() => {
+                              setReviewStarFilter(opt.id);
+                              setVisibleReviewCount(12);
+                            }}
+                            className={`min-h-[34px] px-3 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer tabular-nums ${
+                              reviewStarFilter === opt.id
+                                ? 'bg-[#113628] text-white'
+                                : 'bg-[#E8F5EE] text-[#113628] hover:bg-[#d7ede1]'
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-2.5">
+                      {visibleReviews.map((rev) => (
+                        <div
+                          key={rev.id}
+                          className="p-3.5 rounded-2xl bg-white border border-slate-200/70 space-y-1.5"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="text-xs min-w-0 truncate">
+                              <span className="font-bold text-[#13221B]">
+                                {rev.author}
+                              </span>
+                              <span className="text-[#64748B]">
+                                {' '}
+                                · {rev.city} · {rev.date}
+                              </span>
+                            </div>
+                            <span className="text-xs font-bold text-[#2E8B57] shrink-0 tabular-nums">
+                              ★ {rev.rating}.0
                             </span>
                           </div>
-                          <span className="text-xs font-bold text-[#2E8B57]">
-                            ★ {rev.rating}.0
-                          </span>
+                          <p className="text-xs text-[#475569] leading-relaxed">
+                            {rev.comment}
+                          </p>
                         </div>
-                        <p className="text-xs text-[#64748B] leading-relaxed">
-                          &ldquo;{rev.comment}&rdquo;
-                        </p>
+                      ))}
+                    </div>
+
+                    {visibleReviewCount < filteredReviews.length && (
+                      <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setVisibleReviewCount((prev) => prev + 16)
+                          }
+                          className="min-h-[42px] px-5 py-2 rounded-full bg-[#113628] text-white text-xs font-bold hover:bg-[#1a4e3a] transition-colors cursor-pointer tabular-nums"
+                        >
+                          Tampilkan Ulasan Lainnya (
+                          {Math.min(
+                            16,
+                            filteredReviews.length - visibleReviewCount
+                          )}
+                          )
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setVisibleReviewCount(filteredReviews.length)
+                          }
+                          className="min-h-[42px] px-4 py-2 rounded-full bg-white border border-slate-200 text-[#113628] text-xs font-bold hover:bg-[#E8F5EE] transition-colors cursor-pointer tabular-nums"
+                        >
+                          Lihat Semua ({filteredReviews.length})
+                        </button>
                       </div>
-                    ))}
+                    )}
                   </div>
                 )}
               </div>

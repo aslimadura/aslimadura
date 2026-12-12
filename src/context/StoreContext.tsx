@@ -290,13 +290,38 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
       STORAGE_KEYS.PRODUCTS,
       INITIAL_PRODUCTS
     );
-    const cachedIds = new Set(cached.map((p) => p.id));
+    const seedById = new Map(INITIAL_PRODUCTS.map((p) => [p.id, p]));
+    const upgradedCached = cached.map((item) => {
+      const seed = seedById.get(item.id);
+      if (!seed) return item;
+      const needsReviewUpgrade =
+        !Array.isArray(item.reviews) ||
+        item.reviews.length < 55 ||
+        (item.reviewCount ?? 0) < 1000;
+      if (!needsReviewUpgrade) return item;
+      const seedCommentSet = new Set(
+        seed.reviews.map((r) => r.comment.trim())
+      );
+      const userSubmittedReviews = (item.reviews ?? []).filter(
+        (r) => r.comment && !seedCommentSet.has(r.comment.trim())
+      );
+      return {
+        ...item,
+        rating: seed.rating,
+        reviewCount: Math.max(
+          seed.reviewCount + userSubmittedReviews.length,
+          item.reviewCount ?? 0
+        ),
+        reviews: [...userSubmittedReviews, ...seed.reviews],
+      };
+    });
+    const cachedIds = new Set(upgradedCached.map((p) => p.id));
     const missingSeedProducts = INITIAL_PRODUCTS.filter(
       (p) => !cachedIds.has(p.id)
     );
     return missingSeedProducts.length > 0
-      ? [...cached, ...missingSeedProducts]
-      : cached;
+      ? [...upgradedCached, ...missingSeedProducts]
+      : upgradedCached;
   });
   const [cart, setCart] = useState<CartItem[]>(() =>
     loadFromStorage(STORAGE_KEYS.CART, [])

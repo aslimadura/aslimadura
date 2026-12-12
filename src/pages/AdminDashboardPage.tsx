@@ -298,8 +298,8 @@ export const AdminDashboardPage: React.FC = () => {
       price: 55000,
       originalPrice: 68000,
       stock: 25,
-      rating: 4.9,
-      reviewCount: 18,
+      rating: 5.0,
+      reviewCount: 0,
       bpomNumber: 'POM TR 233001122',
       halalNumber: 'ID3511000182999',
       shortDescription:
@@ -382,7 +382,7 @@ export const AdminDashboardPage: React.FC = () => {
           priceMultiplier: 19.5,
         },
       ],
-      reviews: products[0]?.reviews ?? [],
+      reviews: [],
       visualConfig: {
         primaryColor: '#113628',
         accentColor: '#5CC489',
